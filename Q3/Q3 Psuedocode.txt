@@ -1,0 +1,45 @@
+PSEUDOCODE: Determining if Person is Eligible for a “Driving License”
+
+BEGIN
+
+    // Declaring all the useful Variables
+    DECLARE Age : INTEGER
+    DECLARE ResultOfEyesight : CHAR
+    DECLARE ResultOfWriting : CHAR
+    DECLARE ResultOfDriving : CHAR
+    DECLARE MF_Cert : INTEGER
+
+    // Taking Input for Age and Using NESTED IF-ELSE Conditions
+    INPUT Age
+
+    IF Age < 18 THEN
+        OUTPUT "You are not eligible for a Driving License"
+    ELSE
+        INPUT ResultOfEyesight
+        IF ResultOfEyesight = 'F' THEN
+            OUTPUT "You might need a Prescription for Glasses"
+        ELSE
+            INPUT ResultOfWriting
+            IF ResultOfWriting = 'F' THEN
+                OUTPUT "You need to Retake the Written Test"
+            ELSE
+                INPUT ResultOfDriving
+                IF ResultOfDriving = 'F' THEN
+                    OUTPUT "You are not eligible for a Driving License"
+                ELSE
+                    IF Age > 60 THEN
+                        INPUT MF_Cert
+                        IF MF_Cert = 1 THEN
+                            OUTPUT "You are eligible for a Driving License"
+                        ELSE
+                            OUTPUT "You are not eligible for a Driving License"
+                        ENDIF
+                    ELSE
+                        OUTPUT "You are eligible for a Driving License"
+                    ENDIF
+                ENDIF
+            ENDIF
+        ENDIF
+    ENDIF
+
+END
