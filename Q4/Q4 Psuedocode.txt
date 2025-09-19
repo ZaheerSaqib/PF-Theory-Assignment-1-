@@ -1,0 +1,49 @@
+PSUEDOCODE: Full House Poker Hand Detection
+
+BEGIN
+
+    DECLARE Card1, Card2, Card3, Card4, Card5 : INTEGER
+    DECLARE Count1, Count2 : INTEGER   // frequency counters
+
+    INPUT Card1, Card2, Card3, Card4, Card5
+
+    SET Count1 = 1
+    SET Count2 = 0
+    SET TempRank = 0
+
+    IF Card2 = Card1 THEN
+        Count1 = Count1 + 1
+    ELSE
+        TempRank = Card2
+        Count2 = Count2 + 1
+    ENDIF
+
+    IF Card3 = Card1 THEN
+        Count1 = Count1 + 1
+    ELSE IF TempRank = 0 OR Card3 = TempRank THEN
+        TempRank = Card3
+        Count2 = Count2 + 1
+    ENDIF
+
+    IF Card4 = Card1 THEN
+        Count1 = Count1 + 1
+    ELSE IF TempRank = 0 OR Card4 = TempRank THEN
+        TempRank = Card4
+            Count2 = Count2 + 1
+    ENDIF
+
+    IF Card5 = Card1 THEN
+        Count1 = Count1 + 1
+    ELSE IF TempRank = 0 OR Card5 = TempRank THEN
+        TempRank = Card5
+        Count2 = Count2 + 1
+    ENDIF
+
+    IF (Count1 = 3 AND Count2 = 2) OR (Count1 = 2 AND Count2 = 3) THEN
+        PRINT "Full House"
+    ELSE
+        PRINT "Not a Full House"
+    ENDIF
+
+END
+

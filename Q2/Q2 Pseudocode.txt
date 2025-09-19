@@ -1,0 +1,28 @@
+PSEUDOCODE: Determining Quadrant In Which The Point Lies
+
+BEGIN
+
+    DECLARE X,Y : INTEGER // Used to store X and Y co-ordinates
+
+    // Taking coordinates of the point as input
+    INPUT X, Y  
+    
+    // Checking and Printing the appropriate Quadrant Using IF conditions:
+
+    IF X = 0 AND Y = 0 THEN
+        OUTPUT "The Point (X,Y) Lies On The Origin"
+    ELSE IF X = 0 THEN
+        OUTPUT "The Point (X,Y) Lies On The Y-Axis"
+    ELSE IF Y = 0 THEN
+        OUTPUT "The Point (X,Y) Lies On The X-Axis"
+    ELSE IF X > 0 AND Y > 0 THEN
+        OUTPUT "The Point (X,Y) Lies In Quadrant I"
+    ELSE IF X < 0 AND Y > 0 THEN
+        OUTPUT "The Point (X,Y) Lies In Quadrant II"
+    ELSE IF X < 0 AND Y < 0 THEN
+        OUTPUT "The Point (X,Y) Lies In Quadrant III"
+    ELSE IF X > 0 AND Y < 0 THEN
+        OUTPUT "The Point (X,Y) Lies In Quadrant IV"
+    ENDIF
+
+END

@@ -1,0 +1,39 @@
+Pseudocode: Fraud Detection in Bank Transactions
+
+// Declaration of Variables and Constants 
+DECLARE TransactionAmount, MoneySpentToday, NumOfTransactions, Country, Flag : INTEGER
+CONSTANT SpendingLimit = 5000
+CONSTANT TransactionLimit = 3
+
+SET Flag = 1
+
+// Taking Inputs 
+INPUT TransactionAmount
+INPUT MoneySpentToday // Stores Money Spent Before New Transactions
+INPUT NumOfTransactions
+INPUT Country
+
+// Calculating Total Money Spent Today After New Transactions
+COMPUTE TotalSpent = MoneySpentToday + TransactionAmount
+
+// Checking Conditions 
+IF (TotalSpent > SpendingLimit) THEN
+    OUTPUT "Transaction Declined: Spending Limit Exceeded"
+    SET flag = 0
+ENDIF
+
+IF (Country != 1 AND Country != 2) THEN
+    OUTPUT "Transaction Declined: Country Not Supported"
+    SET flag = 0
+ENDIF
+
+IF (NumOfTransactions > TransactionLimit) THEN
+    OUTPUT "Transaction Declined: Transaction Limit Exceeded"
+    SET flag = 0
+ENDIF
+
+IF (flag == 1) THEN
+    OUTPUT "Transaction Approved"
+ENDIF
+
+END
